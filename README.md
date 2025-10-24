@@ -1,0 +1,355 @@
+# Scale Development Platform
+
+A comprehensive Ruby on Rails API-only application for developing and managing psychological and medical scales, conducting surveys, and collecting responses.
+
+## Project Overview
+
+The Scale Development Platform is designed for researchers, doctors, and administrators to create, manage, and deploy assessment scales for psychological, medical, and behavioral research. The platform supports multiple scale types, survey management, and comprehensive response tracking with analytics.
+
+## Technology Stack
+
+- **Ruby Version**: 3.3.9
+- **Rails Version**: 8.1.0
+- **Database**: PostgreSQL 15
+- **API Mode**: JSON API
+- **Authentication**: Token-based (prepared structure)
+
+## Key Features
+
+- **Multi-user Support**: Researchers, doctors, and administrators
+- **Scale Management**: Create and manage psychological, medical, and behavioral scales
+- **Flexible Question Types**: Likert scales, yes/no, multiple choice, and open-ended questions
+- **Survey Deployment**: Deploy scales as surveys for data collection
+- **Response Tracking**: Comprehensive response collection and analytics
+- **RESTful API**: Full CRUD operations on all resources
+- **CORS Enabled**: Ready for frontend integration
+- **Pagination**: Built-in pagination with Kaminari
+
+## Database Schema
+
+### Models and Associations
+
+1. **User**
+   - Attributes: email, name, role (researcher/doctor/admin)
+   - Has many: scales, surveys
+
+2. **Scale**
+   - Attributes: title, description, category, published, version
+   - Belongs to: user
+   - Has many: scale_items, surveys
+
+3. **ScaleItem**
+   - Attributes: question_text, item_type, options (JSONB), order_position
+   - Belongs to: scale
+
+4. **Survey**
+   - Attributes: title, status, start_date, end_date, participant_count
+   - Belongs to: scale, user
+   - Has many: responses
+
+5. **Response**
+   - Attributes: participant_name, participant_age, participant_gender, response_data (JSONB), completed, completed_at
+   - Belongs to: survey
+
+## Setup Instructions
+
+### Prerequisites
+
+- Ruby 3.3.9 installed
+- PostgreSQL 15 running
+- Bundler installed
+
+### Installation Steps
+
+1. **Install dependencies**:
+   ```bash
+   bundle install
+   ```
+
+2. **Configure database**:
+   - Update `config/database.yml` with your PostgreSQL credentials if needed
+
+3. **Create and setup database**:
+   ```bash
+   rails db:create
+   rails db:migrate
+   rails db:seed
+   ```
+
+4. **Start the server**:
+   ```bash
+   rails server
+   ```
+
+   The API will be available at `http://localhost:3000`
+
+## API Endpoints
+
+### Base URL
+```
+http://localhost:3000/api/v1
+```
+
+### Users
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/users` | List all users (paginated) |
+| GET | `/api/v1/users/:id` | Get specific user |
+| POST | `/api/v1/users` | Create new user |
+| PATCH | `/api/v1/users/:id` | Update user |
+| DELETE | `/api/v1/users/:id` | Delete user |
+
+**User Parameters:**
+```json
+{
+  "user": {
+    "email": "user@example.com",
+    "name": "John Doe",
+    "role": "researcher"
+  }
+}
+```
+
+### Scales
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/scales` | List all scales (paginated, filterable) |
+| GET | `/api/v1/scales/:id` | Get specific scale with items |
+| POST | `/api/v1/scales` | Create new scale |
+| PATCH | `/api/v1/scales/:id` | Update scale |
+| DELETE | `/api/v1/scales/:id` | Delete scale |
+| GET | `/api/v1/scales/:scale_id/scale_items` | Get all items for a scale |
+
+**Query Parameters:**
+- `published=true` - Filter by published status
+- `category=psychological` - Filter by category
+
+**Scale Parameters:**
+```json
+{
+  "scale": {
+    "title": "Depression Assessment Scale",
+    "description": "A comprehensive scale for assessing depression",
+    "category": "psychological",
+    "user_id": 1,
+    "published": true,
+    "version": "1.0"
+  }
+}
+```
+
+### Scale Items
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/scale_items` | List all scale items (paginated) |
+| GET | `/api/v1/scale_items/:id` | Get specific scale item |
+| POST | `/api/v1/scale_items` | Create new scale item |
+| PATCH | `/api/v1/scale_items/:id` | Update scale item |
+| DELETE | `/api/v1/scale_items/:id` | Delete scale item |
+
+**Scale Item Parameters:**
+```json
+{
+  "scale_item": {
+    "scale_id": 1,
+    "question_text": "How often do you feel sad?",
+    "item_type": "likert",
+    "options": {
+      "scale": "1-5",
+      "labels": ["Never", "Rarely", "Sometimes", "Often", "Always"]
+    },
+    "order_position": 1
+  }
+}
+```
+
+**Item Types:**
+- `likert` - Likert scale questions
+- `yes_no` - Yes/No questions
+- `multiple_choice` - Multiple choice questions
+- `open_ended` - Open-ended text responses
+
+### Surveys
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/surveys` | List all surveys (paginated, filterable) |
+| GET | `/api/v1/surveys/:id` | Get specific survey |
+| POST | `/api/v1/surveys` | Create new survey |
+| PATCH | `/api/v1/surveys/:id` | Update survey |
+| DELETE | `/api/v1/surveys/:id` | Delete survey |
+| POST | `/api/v1/surveys/:id/activate` | Activate a survey |
+
+**Query Parameters:**
+- `status=active` - Filter by status (draft/active/closed)
+
+**Survey Parameters:**
+```json
+{
+  "survey": {
+    "title": "Depression Research Study 2025",
+    "scale_id": 1,
+    "user_id": 1,
+    "status": "draft",
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31"
+  }
+}
+```
+
+### Responses
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/responses` | List all responses (paginated, filterable) |
+| GET | `/api/v1/responses/:id` | Get specific response |
+| POST | `/api/v1/responses` | Create new response |
+| GET | `/api/v1/surveys/:survey_id/responses/statistics` | Get survey statistics |
+
+**Query Parameters:**
+- `completed=true` - Filter by completion status
+
+**Response Parameters:**
+```json
+{
+  "response": {
+    "survey_id": 1,
+    "participant_name": "Jane Smith",
+    "participant_age": 35,
+    "participant_gender": "female",
+    "response_data": {
+      "item_1": 3,
+      "item_2": 4,
+      "item_3": "I feel better when exercising"
+    },
+    "completed": true
+  }
+}
+```
+
+**Statistics Response:**
+```json
+{
+  "survey_id": 1,
+  "survey_title": "Depression Research Study 2025",
+  "total_responses": 45,
+  "completion_rate": 88.5,
+  "average_age": 42.3,
+  "gender_distribution": {
+    "male": 18,
+    "female": 22,
+    "other": 3,
+    "prefer_not_to_say": 2
+  },
+  "responses_by_date": {
+    "2025-01-01": 5,
+    "2025-01-02": 8,
+    "2025-01-03": 12
+  }
+}
+```
+
+## Pagination
+
+All list endpoints support pagination using Kaminari:
+
+**Query Parameters:**
+- `page` - Page number (default: 1)
+- `per_page` - Items per page (default: 25)
+
+**Example:**
+```
+GET /api/v1/scales?page=2&per_page=10
+```
+
+## Error Responses
+
+The API returns appropriate HTTP status codes:
+
+- `200 OK` - Successful GET/UPDATE request
+- `201 Created` - Successful POST request
+- `204 No Content` - Successful DELETE request
+- `404 Not Found` - Resource not found
+- `422 Unprocessable Entity` - Validation errors
+- `500 Internal Server Error` - Server error
+
+**Error Format:**
+```json
+{
+  "errors": [
+    "Email can't be blank",
+    "Name is too short (minimum is 5 characters)"
+  ]
+}
+```
+
+## Seed Data
+
+The application comes with comprehensive seed data:
+
+- **3 Users**: Researcher, Doctor, Admin
+- **3 Scales**:
+  - Beck Depression Inventory (psychological)
+  - Pain Assessment Scale (medical)
+  - Perceived Stress Scale (behavioral)
+- **28 Scale Items**: Questions for all scales
+- **2 Surveys**: Active surveys for Beck and Pain scales
+- **10 Responses**: Sample responses for Beck survey
+
+Run seeds with:
+```bash
+rails db:seed
+```
+
+## Testing the API
+
+### Using cURL
+
+**Get all scales:**
+```bash
+curl http://localhost:3000/api/v1/scales
+```
+
+**Create a new user:**
+```bash
+curl -X POST http://localhost:3000/api/v1/users \
+  -H "Content-Type: application/json" \
+  -d '{"user":{"email":"test@example.com","name":"Test User","role":"researcher"}}'
+```
+
+**Get survey statistics:**
+```bash
+curl http://localhost:3000/api/v1/surveys/1/responses/statistics
+```
+
+## Development
+
+### Running Tests
+
+```bash
+rails test
+```
+
+### Database Console
+
+```bash
+rails console
+```
+
+### View Routes
+
+```bash
+rails routes
+```
+
+## License
+
+This project is available for educational and research purposes.
+
+---
+
+**Version**: 1.0.0
+**Last Updated**: October 2025
