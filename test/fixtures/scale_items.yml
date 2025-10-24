@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  scale: one
+  question_text: MyText
+  item_type: MyString
+  options: 
+  order_position: 1
+
+two:
+  scale: two
+  question_text: MyText
+  item_type: MyString
+  options: 
+  order_position: 1

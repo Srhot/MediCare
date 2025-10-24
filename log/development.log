@@ -1,0 +1,265 @@
+  [1m[35mSQL (0.7ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (1622.1ms)[0m  [1m[35mCREATE DATABASE "scale_platform_development" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35m (229.3ms)[0m  [1m[35mCREATE DATABASE "scale_platform_test" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (125.3ms)[0m  [1m[35mCREATE DATABASE "scale_platform_development" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (334.3ms)[0m  [1m[35mCREATE DATABASE "scale_platform_test" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35m (75.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ScalePlatform'*/[0m
+  [1m[35m (8.7ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ScalePlatform'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5719065438189449220) /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (6.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-10-24 21:58:55.815296', '2025-10-24 21:58:55.815299') RETURNING "key" /*application='ScalePlatform'*/[0m
+Migrating to CreateUsers (20251024214742)
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (28.9ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying NOT NULL, "name" character varying NOT NULL, "role" character varying DEFAULT 'researcher' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.6ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024214742') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+Migrating to CreateScales (20251024214907)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (25.8ms)[0m  [1m[35mCREATE TABLE "scales" ("id" bigserial primary key, "title" character varying NOT NULL, "description" text NOT NULL, "category" character varying NOT NULL, "user_id" bigint NOT NULL, "published" boolean DEFAULT FALSE NOT NULL, "version" character varying DEFAULT '1.0', "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_754828df73"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='ScalePlatform'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_scales_on_user_id" ON "scales" ("user_id") /*application='ScalePlatform'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE INDEX "index_scales_on_title" ON "scales" ("title") /*application='ScalePlatform'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE INDEX "index_scales_on_user_id" ON "scales" ("user_id") /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK /*application='ScalePlatform'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(5719065438189449220) /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (1542.1ms)[0m  [1m[35mDROP DATABASE IF EXISTS "scale_platform_development" /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (528.8ms)[0m  [1m[35mDROP DATABASE IF EXISTS "scale_platform_test" /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (363.7ms)[0m  [1m[35mCREATE DATABASE "scale_platform_development" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35m (325.9ms)[0m  [1m[35mCREATE DATABASE "scale_platform_test" ENCODING = 'unicode' /*application='ScalePlatform'*/[0m
+  [1m[35m (14.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ScalePlatform'*/[0m
+  [1m[35m (7.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ScalePlatform'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5719065438189449220) /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-10-24 22:00:44.159617', '2025-10-24 22:00:44.159620') RETURNING "key" /*application='ScalePlatform'*/[0m
+Migrating to CreateUsers (20251024214742)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (10.7ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying NOT NULL, "name" character varying NOT NULL, "role" character varying DEFAULT 'researcher' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.7ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024214742') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+Migrating to CreateScales (20251024214907)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (10.0ms)[0m  [1m[35mCREATE TABLE "scales" ("id" bigserial primary key, "title" character varying NOT NULL, "description" text NOT NULL, "category" character varying NOT NULL, "user_id" bigint NOT NULL, "published" boolean DEFAULT FALSE NOT NULL, "version" character varying DEFAULT '1.0', "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_754828df73"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE INDEX "index_scales_on_user_id" ON "scales" ("user_id") /*application='ScalePlatform'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE INDEX "index_scales_on_title" ON "scales" ("title") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024214907') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+Migrating to CreateScaleItems (20251024214956)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (9.0ms)[0m  [1m[35mCREATE TABLE "scale_items" ("id" bigserial primary key, "scale_id" bigint NOT NULL, "question_text" text NOT NULL, "item_type" character varying NOT NULL, "options" jsonb DEFAULT '{}', "order_position" integer NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_e018449790"
+FOREIGN KEY ("scale_id")
+  REFERENCES "scales" ("id")
+) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE INDEX "index_scale_items_on_scale_id" ON "scale_items" ("scale_id") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024214956') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+Migrating to CreateSurveys (20251024215044)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (8.9ms)[0m  [1m[35mCREATE TABLE "surveys" ("id" bigserial primary key, "title" character varying NOT NULL, "scale_id" bigint NOT NULL, "user_id" bigint NOT NULL, "status" character varying DEFAULT 'draft' NOT NULL, "start_date" date, "end_date" date, "participant_count" integer DEFAULT 0, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_0c68c37773"
+FOREIGN KEY ("scale_id")
+  REFERENCES "scales" ("id")
+, CONSTRAINT "fk_rails_2a50b6eb90"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE INDEX "index_surveys_on_scale_id" ON "surveys" ("scale_id") /*application='ScalePlatform'*/[0m
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE INDEX "index_surveys_on_user_id" ON "surveys" ("user_id") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024215044') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+Migrating to CreateResponses (20251024215132)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[35m (8.1ms)[0m  [1m[35mCREATE TABLE "responses" ("id" bigserial primary key, "survey_id" bigint NOT NULL, "participant_name" character varying, "participant_age" integer, "participant_gender" character varying, "response_data" jsonb DEFAULT '{}' NOT NULL, "completed" boolean DEFAULT FALSE NOT NULL, "completed_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_e2e2bad730"
+FOREIGN KEY ("survey_id")
+  REFERENCES "surveys" ("id")
+) /*application='ScalePlatform'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE INDEX "index_responses_on_survey_id" ON "responses" ("survey_id") /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251024215132') RETURNING "version" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(5719065438189449220) /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='ScalePlatform'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='ScalePlatform'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Load (1.6ms)[0m  [1m[34mSELECT "responses".* FROM "responses" /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Load (1.4ms)[0m  [1m[34mSELECT "surveys".* FROM "surveys" /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Load (1.3ms)[0m  [1m[34mSELECT "scale_items".* FROM "scale_items" ORDER BY "scale_items"."order_position" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mScale Load (1.5ms)[0m  [1m[34mSELECT "scales".* FROM "scales" /*application='ScalePlatform'*/[0m
+  [1m[36mUser Load (1.3ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mUser Exists? (5.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'researcher@example.com' LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mUser Create (1.3ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "role", "created_at", "updated_at") VALUES ('researcher@example.com', 'Dr. Sarah Johnson', 'researcher', '2025-10-24 22:01:05.078001', '2025-10-24 22:01:05.078001') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mUser Exists? (6.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'doctor@example.com' LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "role", "created_at", "updated_at") VALUES ('doctor@example.com', 'Dr. Michael Chen', 'doctor', '2025-10-24 22:01:05.114506', '2025-10-24 22:01:05.114506') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mUser Exists? (6.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'admin@example.com' LIMIT 1 /*application='ScalePlatform'*/[0m
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("email", "name", "role", "created_at", "updated_at") VALUES ('admin@example.com', 'Admin User', 'admin', '2025-10-24 22:01:05.135039', '2025-10-24 22:01:05.135039') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mUser Count (1.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScale Create (8.8ms)[0m  [1m[32mINSERT INTO "scales" ("title", "description", "category", "user_id", "published", "version", "created_at", "updated_at") VALUES ('Beck Depression Inventory (BDI)', 'The Beck Depression Inventory is a 21-question multiple-choice self-report inventory for measuring the severity of depression.', 'psychological', 1, TRUE, '1.0', '2025-10-24 22:01:05.194789', '2025-10-24 22:01:05.194789') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScale Create (8.1ms)[0m  [1m[32mINSERT INTO "scales" ("title", "description", "category", "user_id", "published", "version", "created_at", "updated_at") VALUES ('Pain Assessment Scale', 'A comprehensive scale for assessing pain intensity and its impact on daily activities.', 'medical', 2, TRUE, '1.0', '2025-10-24 22:01:05.214270', '2025-10-24 22:01:05.214270') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScale Create (6.1ms)[0m  [1m[32mINSERT INTO "scales" ("title", "description", "category", "user_id", "published", "version", "created_at", "updated_at") VALUES ('Perceived Stress Scale', 'The Perceived Stress Scale (PSS) is a classic stress assessment instrument used to measure the degree of stress in one''s life.', 'behavioral', 1, FALSE, '1.0', '2025-10-24 22:01:05.233286', '2025-10-24 22:01:05.233286') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mScale Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "scales" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (6.9ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Sadness: I do not feel sad / I feel sad / I am sad all the time and can''t snap out of it / I am so sad or unhappy that I can''t stand it', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 1, '2025-10-24 22:01:05.259221', '2025-10-24 22:01:05.259221') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (6.2ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Pessimism: I am not particularly discouraged about the future / I feel discouraged about the future / I feel I have nothing to look forward to / I feel that the future is hopeless and that things cannot improve', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 2, '2025-10-24 22:01:05.276229', '2025-10-24 22:01:05.276229') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (17.7ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Past Failure: I do not feel like a failure / I feel I have failed more than the average person / As I look back on my life, all I can see is a lot of failures / I feel I am a complete failure as a person', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 3, '2025-10-24 22:01:05.291558', '2025-10-24 22:01:05.291558') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (7.0ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Loss of Pleasure: I get as much pleasure as I ever did from the things I enjoy / I don''t enjoy things the way I used to / I get very little pleasure from the things I used to enjoy / I can''t get any pleasure from the things I used to enjoy', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 4, '2025-10-24 22:01:05.321422', '2025-10-24 22:01:05.321422') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (6.6ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Guilty Feelings: I don''t feel particularly guilty / I feel guilty a good part of the time / I feel quite guilty most of the time / I feel guilty all of the time', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 5, '2025-10-24 22:01:05.339921', '2025-10-24 22:01:05.339921') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.6ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Punishment Feelings: I don''t feel I am being punished / I feel I may be punished / I expect to be punished / I feel I am being punished', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 6, '2025-10-24 22:01:05.356546', '2025-10-24 22:01:05.356546') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.7ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Self-Dislike: I feel the same about myself as ever / I have lost confidence in myself / I am disappointed in myself / I dislike myself', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 7, '2025-10-24 22:01:05.371691', '2025-10-24 22:01:05.371691') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (6.3ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Self-Criticalness: I don''t criticize or blame myself more than usual / I am more critical of myself than I used to be / I criticize myself for all of my faults / I blame myself for everything bad that happens', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 8, '2025-10-24 22:01:05.387158', '2025-10-24 22:01:05.387158') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.7ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Suicidal Thoughts: I don''t have any thoughts of killing myself / I have thoughts of killing myself, but I would not carry them out / I would like to kill myself / I would kill myself if I had the chance', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 9, '2025-10-24 22:01:05.403616', '2025-10-24 22:01:05.403616') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.3ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (1, 'Crying: I don''t cry any more than usual / I cry more now than I used to / I cry all the time now / I used to be able to cry, but now I can''t cry even though I want to', 'multiple_choice', '{"choices":["0 - Not at all","1 - Slightly","2 - Moderately","3 - Severely"]}', 10, '2025-10-24 22:01:05.419249', '2025-10-24 22:01:05.419249') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.6ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How would you rate your pain right now?', 'likert', '{"scale":"0-10"}', 1, '2025-10-24 22:01:05.434228', '2025-10-24 22:01:05.434228') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.9ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How would you rate your pain at its worst in the last 24 hours?', 'likert', '{"scale":"0-10"}', 2, '2025-10-24 22:01:05.449656', '2025-10-24 22:01:05.449656') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (17.7ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How would you rate your pain at its best in the last 24 hours?', 'likert', '{"scale":"0-10"}', 3, '2025-10-24 22:01:05.465303', '2025-10-24 22:01:05.465303') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.4ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How much does pain interfere with your daily activities?', 'likert', '{"scale":"0-10"}', 4, '2025-10-24 22:01:05.491794', '2025-10-24 22:01:05.491794') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (4.9ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How much does pain interfere with your sleep?', 'likert', '{"scale":"0-10"}', 5, '2025-10-24 22:01:05.506051', '2025-10-24 22:01:05.506051') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.0ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How much does pain interfere with your mood?', 'likert', '{"scale":"0-10"}', 6, '2025-10-24 22:01:05.522389', '2025-10-24 22:01:05.522389') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.0ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How often do you experience pain?', 'likert', '{"scale":"0-10"}', 7, '2025-10-24 22:01:05.536881', '2025-10-24 22:01:05.536881') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.4ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'What is the location of your pain?', 'open_ended', '{}', 8, '2025-10-24 22:01:05.551073', '2025-10-24 22:01:05.551073') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.0ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'How long have you been experiencing this pain?', 'open_ended', '{}', 9, '2025-10-24 22:01:05.565563', '2025-10-24 22:01:05.565563') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.5ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (2, 'Does anything make your pain better or worse?', 'open_ended', '{}', 10, '2025-10-24 22:01:05.581098', '2025-10-24 22:01:05.581098') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.1ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you been upset because of something that happened unexpectedly?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 1, '2025-10-24 22:01:05.598197', '2025-10-24 22:01:05.598197') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.4ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you felt that you were unable to control the important things in your life?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 2, '2025-10-24 22:01:05.612280', '2025-10-24 22:01:05.612280') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (12.0ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you felt nervous and stressed?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 3, '2025-10-24 22:01:05.627523', '2025-10-24 22:01:05.627523') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.3ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you felt confident about your ability to handle your personal problems?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 4, '2025-10-24 22:01:05.649193', '2025-10-24 22:01:05.649193') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (4.9ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you felt that things were going your way?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 5, '2025-10-24 22:01:05.663847', '2025-10-24 22:01:05.663847') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.3ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you found that you could not cope with all the things that you had to do?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 6, '2025-10-24 22:01:05.678391', '2025-10-24 22:01:05.678391') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.5ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you been able to control irritations in your life?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 7, '2025-10-24 22:01:05.692772', '2025-10-24 22:01:05.692772') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Create (5.8ms)[0m  [1m[32mINSERT INTO "scale_items" ("scale_id", "question_text", "item_type", "options", "order_position", "created_at", "updated_at") VALUES (3, 'In the last month, how often have you felt that you were on top of things?', 'multiple_choice', '{"choices":["Never","Almost Never","Sometimes","Fairly Often","Very Often"]}', 8, '2025-10-24 22:01:05.707375', '2025-10-24 22:01:05.707375') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "scale_items" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Create (6.1ms)[0m  [1m[32mINSERT INTO "surveys" ("title", "scale_id", "user_id", "status", "start_date", "end_date", "participant_count", "created_at", "updated_at") VALUES ('Depression Research Study 2025', 1, 1, 'active', '2025-09-25', '2025-11-24', 0, '2025-10-24 22:01:05.734688', '2025-10-24 22:01:05.734688') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Create (5.0ms)[0m  [1m[32mINSERT INTO "surveys" ("title", "scale_id", "user_id", "status", "start_date", "end_date", "participant_count", "created_at", "updated_at") VALUES ('Chronic Pain Assessment Study', 2, 2, 'active', '2025-10-10', '2025-12-09', 0, '2025-10-24 22:01:05.750903', '2025-10-24 22:01:05.750903') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "surveys" /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Load (1.4ms)[0m  [1m[34mSELECT "scale_items".* FROM "scale_items" WHERE "scale_items"."scale_id" = 1 ORDER BY "scale_items"."order_position" ASC /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (7.2ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Dusty Boyle', 19, 'female', '{"item_1":1,"item_2":3,"item_3":2,"item_4":3,"item_5":1,"item_6":1,"item_7":1,"item_8":1,"item_9":1,"item_10":3}', TRUE, '2025-10-06 11:16:17.312259', '2025-10-24 22:01:08.843543', '2025-10-24 22:01:08.843543') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (6.0ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'France Wolff V', 19, 'female', '{"item_1":1,"item_2":1,"item_3":0,"item_4":0,"item_5":2,"item_6":2,"item_7":2,"item_8":1,"item_9":3,"item_10":2}', TRUE, '2025-10-19 19:37:20.691841', '2025-10-24 22:01:08.863009', '2025-10-24 22:01:08.863009') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (6.5ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'The Hon. Silvana McLaughlin', 46, 'prefer_not_to_say', '{"item_1":2,"item_2":2,"item_3":0,"item_4":3,"item_5":0,"item_6":1,"item_7":0,"item_8":0,"item_9":3,"item_10":3}', TRUE, '2025-10-16 17:30:41.220163', '2025-10-24 22:01:08.880401', '2025-10-24 22:01:08.880401') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (5.5ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Jose Deckow', 43, 'female', '{"item_1":1,"item_2":2,"item_3":3,"item_4":1,"item_5":0,"item_6":1,"item_7":2,"item_8":1,"item_9":3,"item_10":3}', TRUE, '2025-10-20 03:11:38.065094', '2025-10-24 22:01:08.897814', '2025-10-24 22:01:08.897814') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (5.4ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Evelin Howe', 33, 'male', '{"item_1":0,"item_2":1,"item_3":0,"item_4":3,"item_5":2,"item_6":3,"item_7":2,"item_8":3,"item_9":3,"item_10":0}', TRUE, '2025-09-28 05:51:13.663232', '2025-10-24 22:01:08.913460', '2025-10-24 22:01:08.913460') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (5.5ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Marsha Lebsack Sr.', 33, 'female', '{"item_1":2,"item_2":0,"item_3":1,"item_4":0,"item_5":0,"item_6":3,"item_7":1,"item_8":1,"item_9":0,"item_10":0}', TRUE, '2025-09-27 04:17:59.980650', '2025-10-24 22:01:08.928654', '2025-10-24 22:01:08.928654') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (5.4ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Denver Bartell', 71, 'prefer_not_to_say', '{"item_1":3,"item_2":3,"item_3":0,"item_4":1,"item_5":1,"item_6":3,"item_7":2,"item_8":3,"item_9":3,"item_10":3}', TRUE, '2025-10-04 11:38:45.959144', '2025-10-24 22:01:08.943858', '2025-10-24 22:01:08.943858') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (5.7ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Marion Mann', 29, 'other', '{"item_1":1,"item_2":2,"item_3":2,"item_4":2,"item_5":0,"item_6":0,"item_7":2,"item_8":3,"item_9":3,"item_10":2}', TRUE, '2025-10-03 10:41:11.055336', '2025-10-24 22:01:08.958810', '2025-10-24 22:01:08.958810') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (6.7ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'Isadora Kuhn IV', 25, 'male', '{"item_1":2,"item_2":3,"item_3":3,"item_4":3,"item_5":2,"item_6":3,"item_7":2,"item_8":3,"item_9":1,"item_10":1}', TRUE, '2025-10-07 23:19:27.990823', '2025-10-24 22:01:08.973783', '2025-10-24 22:01:08.973783') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Create (8.3ms)[0m  [1m[32mINSERT INTO "responses" ("survey_id", "participant_name", "participant_age", "participant_gender", "response_data", "completed", "completed_at", "created_at", "updated_at") VALUES (1, 'June Feest', 56, 'female', '{"item_1":3,"item_2":2,"item_3":3,"item_4":0,"item_5":0,"item_6":2,"item_7":1,"item_8":2,"item_9":3,"item_10":0}', TRUE, '2025-10-22 22:21:37.592302', '2025-10-24 22:01:08.990316', '2025-10-24 22:01:08.990316') RETURNING "id" /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."survey_id" = 1 AND "responses"."completed" = TRUE /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Update (7.8ms)[0m  [1m[33mUPDATE "surveys" SET "participant_count" = 10, "updated_at" = '2025-10-24 22:01:09.014927' WHERE "surveys"."id" = 1 /*application='ScalePlatform'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='ScalePlatform'*/[0m
+  [1m[36mResponse Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" /*application='ScalePlatform'*/[0m
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='ScalePlatform'*/[0m
+  [1m[36mScale Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "scales" /*application='ScalePlatform'*/[0m
+  [1m[36mScaleItem Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "scale_items" /*application='ScalePlatform'*/[0m
+  [1m[36mSurvey Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "surveys" /*application='ScalePlatform'*/[0m
+  [1m[36mCACHE Response Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses"[0m
