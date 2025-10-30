@@ -8,6 +8,10 @@ Rails.application.routes.draw do
   # API routes
   namespace :api do
     namespace :v1 do
+      # Authentication routes
+      post 'auth/login', to: 'auth#login'
+      post 'auth/refresh', to: 'auth#refresh'
+
       # Users routes
       resources :users, only: [:index, :show, :create, :update, :destroy]
 

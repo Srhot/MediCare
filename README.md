@@ -325,6 +325,77 @@ curl -X POST http://localhost:3000/api/v1/users \
 curl http://localhost:3000/api/v1/surveys/1/responses/statistics
 ```
 
+### Using Postman
+
+#### Import Collection
+
+1. Open Postman
+2. Click "Import" button
+3. Select the file: `postman_collection.json` from the project root
+4. The collection "Scale Development Platform API" will be imported with all endpoints
+
+#### Features
+
+The Postman collection includes:
+- **15+ pre-configured requests** covering all endpoints
+- **Pre-request Scripts**: Set expected responses before each request
+- **Post-response Scripts**: Automatically validate actual vs expected responses
+- **Environment Variables**: Auto-save IDs for chained requests
+- **Automated Tests**: 50+ test assertions across all endpoints
+
+#### Running Tests
+
+1. **Single Request**: Click "Send" on any request to see test results in the "Test Results" tab
+2. **Full Collection**: Click "Run" on the collection to execute all requests sequentially
+3. **View Results**: Test results show pass/fail for each assertion
+
+#### Key Test Features
+
+**Pre-request Script Example:**
+```javascript
+// Saves expected response structure
+pm.environment.set("savedResponseBody", `{
+  "id": 1,
+  "email": "researcher@example.com"
+}`);
+```
+
+**Post-response Script Example:**
+```javascript
+// Compares actual vs expected
+const expected = JSON.parse(pm.environment.get("savedResponseBody"));
+const actual = pm.response.json();
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Email matches expected", function () {
+    pm.expect(actual.email).to.equal(expected.email);
+});
+```
+
+#### Test Coverage
+
+- ✅ Status code validation (200, 201, 404, etc.)
+- ✅ Response structure validation
+- ✅ Field type checking
+- ✅ Data format validation (email, dates, etc.)
+- ✅ Array and object validation
+- ✅ Relationship validation (foreign keys)
+- ✅ Business logic validation (age ranges, completion rates)
+
+#### Example Test Results
+
+```
+✓ Status code is 200
+✓ Response is an array
+✓ Response contains users
+✓ First user has required fields
+✓ User email format matches expected
+✓ User role is valid
+```
+
 ## Development
 
 ### Running Tests

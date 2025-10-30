@@ -1,0 +1,118 @@
+# Ruby/Rails
+*.gem
+*.rbc
+/.config
+/coverage/
+/InstalledFiles
+/pkg/
+/spec/reports/
+/spec/examples.txt
+/test/tmp/
+/test/version_tmp/
+/tmp/
+*.log
+/log/*
+!/log/.keep
+log/development.log
+
+# Rails specific
+/db/*.sqlite3
+/db/*.sqlite3-*
+/public/system
+/public/uploads
+/storage/*
+!/storage/.keep
+/node_modules
+/yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+
+# Ignore master key for decrypting credentials
+/config/master.key
+
+# Ignore bootsnap cache
+/tmp/cache/bootsnap/
+tmp/pids/*
+!/tmp/pids/.keep
+tmp/cache/assets
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build
+frontend/dist
+frontend/.cache
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+*.lcov
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Credentials and secrets
+/config/credentials/*.key
+*.pem
+*.key
+.env*
+
+# Keep test reports (we want these in GitHub)
+!test/newman-reports/*.html
+!test/newman-reports/*.json
+
+# Homework - Exclude non-homework files
+SESSION_NOTES.md
+POSTMAN_DEBUG_STEPS.md
+PRATIK_GOREVLER_REHBERI.md
+test_gemini_simple.ps1
+test_gemini_v2.ps1
+test_gemini.bat
+test_ai_ethics.ps1
+google_stitch_prompt.md
+google_stitch_prompt_SHORT.txt
+google_stitch_prompt_ULTRA_MODERN.txt
+LINKEDIN_POST.md
+nul
+
+# Exclude old Gemini API key (security)
+# Note: API key should be regenerated before public repo
+
+# Claude Code settings (IDE specific)
+.claude/
+
+# Additional excludes
+postman_collection.json
+GITHUB_PUSH_GUIDE.md

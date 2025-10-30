@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "Gemini API - Simple (No Variables)",
+    "description": "Google Gemini API testing - Simplified version without variables",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Generate User Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-goog-api-key",
+            "value": "YOUR_GEMINI_API_KEY_HERE"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Generate a realistic psychology researcher profile in JSON format with: name (with Dr. title), email, role (researcher), affiliation (university), research_interests (array of 3 topics). Return only valid JSON.\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+          "protocol": "https",
+          "host": ["generativelanguage", "googleapis", "com"],
+          "path": ["v1beta", "models", "gemini-2.0-flash:generateContent"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has candidates\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('candidates');",
+              "});",
+              "",
+              "pm.test(\"AI generated text\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var text = jsonData.candidates[0].content.parts[0].text;",
+              "    pm.expect(text.length).to.be.above(20);",
+              "    console.log('Generated:', text);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Validate API Response",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-goog-api-key",
+            "value": "YOUR_GEMINI_API_KEY_HERE"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Analyze this API response for errors: {\\\"id\\\": 4, \\\"email\\\": \\\"invalid-email\\\", \\\"created_at\\\": \\\"2025-13-45T00:00:00Z\\\"}. List all validation errors.\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+          "protocol": "https",
+          "host": ["generativelanguage", "googleapis", "com"],
+          "path": ["v1beta", "models", "gemini-2.0-flash:generateContent"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"AI detected email error\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var text = jsonData.candidates[0].content.parts[0].text.toLowerCase();",
+              "    pm.expect(text).to.include('email');",
+              "    console.log('AI Analysis:', text);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Generate Test Scenarios",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-goog-api-key",
+            "value": "YOUR_GEMINI_API_KEY_HERE"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Generate 3 test scenarios for Psychology Scale API: GET /scales, POST /scales, DELETE /scales/:id. Include positive test, negative test, and edge case. Format as numbered list.\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+          "protocol": "https",
+          "host": ["generativelanguage", "googleapis", "com"],
+          "path": ["v1beta", "models", "gemini-2.0-flash:generateContent"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Generated scenarios\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var text = jsonData.candidates[0].content.parts[0].text;",
+              "    pm.expect(text.length).to.be.above(100);",
+              "    console.log('Test Scenarios:', text);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

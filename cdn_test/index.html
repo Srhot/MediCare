@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDN Performance Test - Scale Platform</title>
+
+    <!-- LOCAL CSS (for comparison) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-center;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 3rem;
+            color: #ffd700;
+        }
+
+        .stat p {
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CDN Performance Test</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9;">Testing local vs CDN resource loading</p>
+
+        <div class="stats">
+            <div class="stat">
+                <h3 id="load-time">--</h3>
+                <p>Page Load Time (ms)</p>
+            </div>
+            <div class="stat">
+                <h3 id="dom-ready">--</h3>
+                <p>DOM Ready (ms)</p>
+            </div>
+            <div class="stat">
+                <h3 id="resources">--</h3>
+                <p>Total Resources</p>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h2>🚀 Local Resources</h2>
+                <p>CSS and JS files served from the same server. No CDN usage. Typically slower for first-time visitors.</p>
+            </div>
+
+            <div class="card">
+                <h2>🌐 CDN Resources</h2>
+                <p>Resources served from Content Delivery Network. Faster load times due to geographical distribution and caching.</p>
+            </div>
+
+            <div class="card">
+                <h2>📊 Performance Comparison</h2>
+                <p>Use Chrome DevTools Network tab or Lighthouse to compare load times between local and CDN versions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCAL JAVASCRIPT -->
+    <script>
+        // Performance measurement
+        window.addEventListener('load', () => {
+            const perfData = window.performance.timing;
+            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+            const domReadyTime = perfData.domContentLoadedEventEnd - perfData.navigationStart;
+
+            document.getElementById('load-time').textContent = pageLoadTime;
+            document.getElementById('dom-ready').textContent = domReadyTime;
+
+            // Count resources
+            const resources = performance.getEntriesByType('resource');
+            document.getElementById('resources').textContent = resources.length;
+
+            console.log('Performance Metrics (LOCAL):');
+            console.log('Page Load Time:', pageLoadTime, 'ms');
+            console.log('DOM Ready:', domReadyTime, 'ms');
+            console.log('Resources:', resources.length);
+        });
+    </script>
+</body>
+</html>

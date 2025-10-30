@@ -19,19 +19,25 @@ puts "Creating users..."
 researcher = User.create!(
   email: 'researcher@example.com',
   name: 'Dr. Sarah Johnson',
-  role: 'researcher'
+  role: 'researcher',
+  password: 'Password123!',
+  password_confirmation: 'Password123!'
 )
 
 doctor = User.create!(
   email: 'doctor@example.com',
   name: 'Dr. Michael Chen',
-  role: 'doctor'
+  role: 'doctor',
+  password: 'Password123!',
+  password_confirmation: 'Password123!'
 )
 
 admin = User.create!(
   email: 'admin@example.com',
   name: 'Admin User',
-  role: 'admin'
+  role: 'admin',
+  password: 'Password123!',
+  password_confirmation: 'Password123!'
 )
 
 puts "Created #{User.count} users"
