@@ -1,7 +1,7 @@
 # Scale Platform - BDD Test Implementasyonu Teknik Rapor
 
 **Proje:** Scale Platform - Psikolojik Ölçek Geliştirme Platformu
-**Test Engineer:** Serhan Oksay
+**Test Engineer:** Serhat SEZGÜL
 **Tarih:** 6 Kasım 2025
 **Test Framework:** Playwright 1.56.1 + Cucumber 12.2.0
 **Test Yaklaşımı:** Behaviour Driven Development (BDD)
@@ -656,7 +656,7 @@ pipeline {
 
 **Test Engineer:** Serhat SEZGÜL
 **E-posta:** serhatsezgul@gmail.com
-**GitHub:** (https://github.com/Srhot)
+**GitHub:** https://github.com/Srhot/scale-platform
 **Tarih:** 6 Kasım 2025
 
 ---

@@ -283,6 +283,6 @@ taskkill /F /PID [PID]
 
 ---
 
-**Hazırlayan:** Serhan
+**Hazırlayan:** Serhat SEZGÜL
 **Tarih:** 6 Kasım 2025
 **Test Framework:** Playwright + Cucumber

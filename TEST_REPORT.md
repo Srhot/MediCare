@@ -180,6 +180,6 @@ Tüm test senaryoları başarıyla tamamlandı. Scale Platform'un temel navigasy
 
 ---
 
-**Test Engineer:** Serhan
+**Test Engineer:** Serhat SEZGÜL
 **Tarih:** 6 Kasım 2025
 **Framework:** Playwright + Cucumber (BDD)
