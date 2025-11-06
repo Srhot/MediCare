@@ -396,12 +396,124 @@ pm.test("Email matches expected", function () {
 ✓ User role is valid
 ```
 
+## 🧪 BDD Testing (Behaviour Driven Development)
+
+This project implements comprehensive **End-to-End (E2E) testing** using **Playwright** and **Cucumber** with BDD methodology.
+
+### Test Framework Stack
+
+```
+Gherkin Scenarios → Cucumber → TypeScript → Playwright → Chromium
+```
+
+### Test Results
+
+**✅ All Tests Passing: 5/5 scenarios (100% success rate)**
+
+| Scenario | Status | Steps | Duration |
+|----------|--------|-------|----------|
+| Homepage loads successfully | ✅ PASS | 3 | ~4s |
+| Navigate to Users page | ✅ PASS | 4 | ~5s |
+| Navigate to Scales page | ✅ PASS | 4 | ~5s |
+| Navigate to Surveys page | ✅ PASS | 4 | ~5s |
+| Navigate to Statistics page | ✅ PASS | 4 | ~6s |
+
+**Total Execution Time:** 25.116 seconds
+
+### Running E2E Tests
+
+#### Prerequisites
+```bash
+cd frontend
+npm install
+npx playwright install chromium
+```
+
+#### Start Frontend (Terminal 1)
+```bash
+cd frontend
+npm run dev
+```
+
+#### Run Tests (Terminal 2)
+```bash
+cd frontend
+npm test
+```
+
+### Test Features
+
+- ✅ **Automated Browser Testing** - Real browser interactions
+- ✅ **Video Recording** - Every test scenario recorded as video
+- ✅ **Gherkin Syntax** - Human-readable test scenarios
+- ✅ **TypeScript** - Type-safe test implementation
+- ✅ **HTML Reports** - Detailed test reports
+
+### Video Recordings
+
+All test executions are automatically recorded as videos:
+
+**Location:** `frontend/test-results/videos/`
+
+Videos show:
+- Page navigation
+- Button clicks
+- Form interactions
+- Assertions passing/failing
+
+### Test Documentation
+
+Comprehensive testing documentation available:
+
+- **[TEST_REPORT.md](TEST_REPORT.md)** - Test execution results and metrics
+- **[BDD_TESTING.md](BDD_TESTING.md)** - BDD methodology and usage guide
+- **[TECHNICAL_TEST_REPORT.md](TECHNICAL_TEST_REPORT.md)** - Detailed technical report
+
+### Test Architecture
+
+```
+frontend/
+├── cucumber.js                    # Cucumber configuration
+├── features/
+│   ├── homepage.feature          # Gherkin test scenarios
+│   └── step_definitions/
+│       └── homepage.steps.ts     # TypeScript implementations
+└── test-results/
+    ├── videos/                   # Test recordings
+    ├── cucumber-report.html      # HTML report
+    └── cucumber-report.json      # JSON report
+```
+
+### Example Test Scenario (Gherkin)
+
+```gherkin
+Feature: Scale Platform Homepage Navigation
+  As a user of the Scale Platform
+  I want to navigate the homepage and access different sections
+  So that I can use the platform effectively
+
+  Scenario: Navigate to Users page
+    Given I am on the homepage
+    When I click on the "Users" navigation link
+    Then I should be on the "/users" page
+    And I should see the users list
+```
+
+---
+
 ## Development
 
 ### Running Tests
 
+#### Backend (Rails)
 ```bash
 rails test
+```
+
+#### Frontend (E2E with Playwright)
+```bash
+cd frontend
+npm test
 ```
 
 ### Database Console
