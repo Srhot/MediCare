@@ -654,9 +654,9 @@ pipeline {
 
 ### 12.3 İletişim
 
-**Test Engineer:** Serhan Oksay
-**E-posta:** [Your Email]
-**GitHub:** [Repository Link]
+**Test Engineer:** Serhat SEZGÜL
+**E-posta:** serhatsezgul@gmail.com
+**GitHub:** (https://github.com/Srhot)
 **Tarih:** 6 Kasım 2025
 
 ---
