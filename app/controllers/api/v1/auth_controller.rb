@@ -14,7 +14,8 @@ module Api
               id: @user.id,
               email: @user.email,
               name: @user.name,
-              role: @user.role
+              role: @user.role,
+              specialization: @user.specialization
             }
           }, status: :ok
         else
@@ -23,11 +24,29 @@ module Api
       end
 
       def refresh
-        token = JsonWebToken.encode(user_id: current_user.id)
+        token = JsonWebToken.encode(user_id: @current_user.id)
         render json: {
           token: token,
           exp: 24.hours.from_now.strftime("%m-%d-%Y %H:%M")
         }, status: :ok
+      end
+
+      # GET /api/v1/auth/me
+      def me
+        render json: {
+          id: @current_user.id,
+          name: @current_user.name,
+          email: @current_user.email,
+          role: @current_user.role,
+          specialization: @current_user.specialization
+        }, status: :ok
+      end
+
+      # POST /api/v1/auth/logout
+      def logout
+        # JWT is stateless, so we just return success
+        # Client should remove the token from storage
+        render json: { message: 'Logged out successfully' }, status: :ok
       end
     end
   end

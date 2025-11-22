@@ -1,0 +1,20 @@
+# Hospital Appointment System Context
+
+## Project Overview
+This is a Hospital Appointment Management System built with Ruby on Rails 8 (API-only) and Next.js 15.
+
+## Architecture
+- **Backend:** Rails 8, PostgreSQL. Modular Monolith structure.
+- **Frontend:** Next.js 15, Tailwind CSS.
+- **Testing:** Minitest (Backend), Playwright/Cucumber (Frontend E2E).
+
+## Core Models
+- **User:** Roles include 'patient', 'doctor', 'admin'.
+- **Appointment:** Connects a Doctor and a Patient at a specific time.
+- **Scale/Survey:** Legacy features from the previous iteration (kept for reference but secondary).
+
+## Coding Standards
+- Use standard Rails conventions.
+- Use functional components with Hooks in React.
+- Tailwind for styling.
+- Strict TypeScript.

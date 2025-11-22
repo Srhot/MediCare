@@ -1,11 +1,18 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+doctor:
+  email: doctor@example.com
+  name: Dr. House
+  role: doctor
+  specialization: Diagnostician
+  password_digest: <%= BCrypt::Password.create('password') %>
 
-one:
-  email: MyString
-  name: MyString
-  role: MyString
+patient:
+  email: patient@example.com
+  name: John Doe
+  role: patient
+  password_digest: <%= BCrypt::Password.create('password') %>
 
-two:
-  email: MyString
-  name: MyString
-  role: MyString
+admin:
+  email: admin@example.com
+  name: Admin User
+  role: admin
+  password_digest: <%= BCrypt::Password.create('password') %>

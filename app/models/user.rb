@@ -8,7 +8,7 @@ class User < ApplicationRecord
   # Validations
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :name, presence: true
-  validates :role, presence: true, inclusion: { in: %w[researcher doctor admin] }
+  validates :role, presence: true, inclusion: { in: %w[researcher doctor admin patient] }
   validates :password, length: { minimum: 6 }, if: -> { new_record? || !password.nil? }
 
   # Set default role
@@ -17,6 +17,6 @@ class User < ApplicationRecord
   private
 
   def set_default_role
-    self.role ||= 'researcher'
+    self.role ||= "researcher"
   end
 end

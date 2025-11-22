@@ -1,7 +1,7 @@
 module Api
   module V1
     class UsersController < ApplicationController
-      before_action :set_user, only: [:show, :update, :destroy]
+      before_action :set_user, only: [ :show, :update, :destroy ]
 
       # GET /api/v1/users
       def index
@@ -17,6 +17,8 @@ module Api
       # POST /api/v1/users
       def create
         @user = User.new(user_params)
+        @user.password = "password" if @user.password.blank?
+        @user.password_confirmation = "password" if @user.password_confirmation.blank?
 
         if @user.save
           render json: @user, status: :created
@@ -45,11 +47,11 @@ module Api
       def set_user
         @user = User.find(params[:id])
       rescue ActiveRecord::RecordNotFound
-        render json: { error: 'User not found' }, status: :not_found
+        render json: { error: "User not found" }, status: :not_found
       end
 
       def user_params
-        params.require(:user).permit(:email, :name, :role)
+        params.require(:user).permit(:email, :name, :role, :specialization)
       end
     end
   end

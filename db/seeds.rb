@@ -8,6 +8,7 @@ puts "Seeding database..."
 
 # Clear existing data
 puts "Clearing existing data..."
+Appointment.destroy_all
 Response.destroy_all
 Survey.destroy_all
 ScaleItem.destroy_all
@@ -28,6 +29,49 @@ doctor = User.create!(
   email: 'doctor@example.com',
   name: 'Dr. Michael Chen',
   role: 'doctor',
+  specialization: 'Cardiology',
+  password: 'Password123!',
+  password_confirmation: 'Password123!'
+)
+
+patient_robert = User.create!(
+  name: "Robert Brown",
+  email: "robert.brown@example.com",
+  password: "password",
+  role: "patient",
+  password_confirmation: "password"
+)
+
+patient_emily = User.create!(
+  name: "Emily Clark",
+  email: "emily.clark@example.com",
+  password: "password",
+  role: "patient",
+  password_confirmation: "password"
+)
+
+patient_michael = User.create!(
+  name: "Michael Scott",
+  email: "michael.scott@example.com",
+  password: "password",
+  role: "patient",
+  password_confirmation: "password"
+)
+
+# More Doctors
+dr_house = User.create!(
+  name: "Dr. Gregory House",
+  email: "house@hospital.com",
+  password: "password",
+  role: "doctor",
+  specialization: "Diagnostic Medicine",
+  password_confirmation: "password"
+)
+
+patient = User.create!(
+  email: 'patient@example.com',
+  name: 'John Doe',
+  role: 'patient',
   password: 'Password123!',
   password_confirmation: 'Password123!'
 )
@@ -97,7 +141,7 @@ beck_questions.each_with_index do |question, index|
     scale: beck_scale,
     question_text: question,
     item_type: 'multiple_choice',
-    options: { choices: ['0 - Not at all', '1 - Slightly', '2 - Moderately', '3 - Severely'] },
+    options: { choices: [ '0 - Not at all', '1 - Slightly', '2 - Moderately', '3 - Severely' ] },
     order_position: index + 1
   )
 end
@@ -119,11 +163,11 @@ pain_questions = [
 
 pain_questions.each_with_index do |question, index|
   item_type = case index
-              when 0..2 then 'likert'
-              when 3..6 then 'likert'
-              when 7..9 then 'open_ended'
-              else 'likert'
-              end
+  when 0..2 then 'likert'
+  when 3..6 then 'likert'
+  when 7..9 then 'open_ended'
+  else 'likert'
+  end
 
   ScaleItem.create!(
     scale: pain_scale,
@@ -152,7 +196,7 @@ stress_questions.each_with_index do |question, index|
     scale: stress_scale,
     question_text: question,
     item_type: 'multiple_choice',
-    options: { choices: ['Never', 'Almost Never', 'Sometimes', 'Fairly Often', 'Very Often'] },
+    options: { choices: [ 'Never', 'Almost Never', 'Sometimes', 'Fairly Often', 'Very Often' ] },
     order_position: index + 1
   )
 end
@@ -197,7 +241,7 @@ puts "Creating responses for Beck survey..."
     survey: beck_survey,
     participant_name: Faker::Name.name,
     participant_age: rand(18..75),
-    participant_gender: ['male', 'female', 'other', 'prefer_not_to_say'].sample,
+    participant_gender: [ 'male', 'female', 'other', 'prefer_not_to_say' ].sample,
     response_data: response_data,
     completed: true,
     completed_at: Faker::Time.between(from: 30.days.ago, to: Time.now)

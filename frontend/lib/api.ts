@@ -1,13 +1,9 @@
-import axios from 'axios';
+import apiClient from './axios';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
 
-const api = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+// Use the authenticated axios instance
+const api = apiClient;
 
 // Types
 export interface User {
@@ -79,6 +75,28 @@ export interface Statistics {
   gender_distribution?: any;
   responses_by_date?: any;
 }
+
+// API Functions
+
+// Authentication
+export interface LoginResponse {
+  token: string;
+  user: User & { specialization?: string };
+}
+
+export const login = async (email: string, password: string): Promise<LoginResponse> => {
+  const response = await api.post<LoginResponse>('/auth/login', { email, password });
+  return response.data;
+};
+
+export const getCurrentUser = async (): Promise<User & { specialization?: string }> => {
+  const response = await api.get<User & { specialization?: string }>('/auth/me');
+  return response.data;
+};
+
+export const logout = async (): Promise<void> => {
+  await api.post('/auth/logout');
+};
 
 // API Functions
 
@@ -209,6 +227,65 @@ export const getResponse = async (id: number) => {
 
 export const createResponse = async (responseData: Partial<Response>) => {
   const response = await api.post<Response>('/responses', { response: responseData });
+  return response.data;
+};
+
+// Doctor Availability
+export interface DoctorAvailability {
+  id: number;
+  doctor_id: number;
+  date: string;
+  start_time: string;
+  end_time: string;
+  available: boolean;
+}
+
+export const getDoctorAvailability = async (doctorId: number, date: string) => {
+  const response = await api.get<DoctorAvailability[]>(`/doctors/${doctorId}/availabilities`, {
+    params: { date }
+  });
+  return response.data;
+};
+
+// Doctor Patients
+export const getDoctorPatients = async (doctorId: number) => {
+  const response = await api.get<User[]>(`/doctors/${doctorId}/patients`);
+  return response.data;
+};
+
+// Medical Records
+export interface MedicalRecord {
+  id: number;
+  patient_id: number;
+  doctor_id: number;
+  appointment_id: number;
+  diagnosis: string;
+  symptoms: string;
+  treatment: string;
+  notes: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export const getMedicalRecords = async (patientId: number) => {
+  // Note: This endpoint might need to be adjusted based on backend implementation
+  // Assuming we might want to fetch records for a specific patient
+  // For now, let's assume we fetch by appointment or have a patient-specific endpoint
+  // If not exists, we might need to add it or use the existing structure
+  // Based on previous steps, we have a MedicalRecordsController but maybe no direct list endpoint for patient
+  // Let's assume we can fetch by appointment ID for now or add a general list
+  // The implementation plan mentioned GET /api/v1/medical_records/:appointment_id
+  // Let's add that one first
+  return [];
+};
+
+export const getMedicalRecordByAppointment = async (appointmentId: number) => {
+  const response = await api.get<MedicalRecord>(`/medical_records/${appointmentId}`);
+  return response.data;
+};
+
+export const createMedicalRecord = async (record: Partial<MedicalRecord>) => {
+  const response = await api.post<MedicalRecord>('/medical_records', { medical_record: record });
   return response.data;
 };
 

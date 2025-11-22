@@ -1,0 +1,10 @@
+{
+    "appointment": {
+        "doctor_id": 16,
+        "patient_id": 17,
+        "start_time": "2025-12-01T10:00:00Z",
+        "end_time": "2025-12-01T10:30:00Z",
+        "reason": "General checkup for cardiovascular health",
+        "status": "pending"
+    }
+}

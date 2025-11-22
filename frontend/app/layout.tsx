@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Scale Development Platform - MindTrack',
-  description: 'Platform for psychological and medical scale development and research',
+  title: 'Hospital Appointment System - MediCare',
+  description: 'Modern hospital appointment management and patient care platform',
 };
+
+import { AuthProvider } from '@/context/AuthContext';
 
 export default function RootLayout({
   children,
@@ -26,7 +28,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-display bg-background-light dark:bg-background-dark">
-        {children}
+        <AuthProvider>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

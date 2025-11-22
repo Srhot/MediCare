@@ -19,12 +19,16 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^23.2.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.7",
     "@cucumber/cucumber": "^12.2.0",
     "@playwright/test": "^1.56.1",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.0.1",
+    "cypress": "^15.7.0",
+    "esbuild": "^0.27.0",
     "eslint": "^8",
     "eslint-config-next": "15.0.3",
     "postcss": "^8",

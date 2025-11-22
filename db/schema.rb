@@ -10,9 +10,49 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_26_221127) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_22_154000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "appointments", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "doctor_id", null: false
+    t.datetime "end_time"
+    t.bigint "patient_id", null: false
+    t.text "reason"
+    t.datetime "start_time"
+    t.string "status"
+    t.datetime "updated_at", null: false
+    t.index ["doctor_id"], name: "index_appointments_on_doctor_id"
+    t.index ["patient_id"], name: "index_appointments_on_patient_id"
+  end
+
+  create_table "doctor_availabilities", force: :cascade do |t|
+    t.boolean "available", default: true, null: false
+    t.datetime "created_at", null: false
+    t.date "date", null: false
+    t.bigint "doctor_id", null: false
+    t.time "end_time", null: false
+    t.time "start_time", null: false
+    t.datetime "updated_at", null: false
+    t.index ["doctor_id", "date", "start_time", "end_time"], name: "index_doctor_availabilities_on_unique_slot", unique: true
+    t.index ["doctor_id"], name: "index_doctor_availabilities_on_doctor_id"
+  end
+
+  create_table "medical_records", force: :cascade do |t|
+    t.bigint "appointment_id", null: false
+    t.datetime "created_at", null: false
+    t.text "diagnosis"
+    t.bigint "doctor_id", null: false
+    t.text "notes"
+    t.bigint "patient_id", null: false
+    t.text "symptoms"
+    t.text "treatment"
+    t.datetime "updated_at", null: false
+    t.index ["appointment_id"], name: "index_medical_records_on_appointment_id"
+    t.index ["doctor_id"], name: "index_medical_records_on_doctor_id"
+    t.index ["patient_id"], name: "index_medical_records_on_patient_id"
+  end
 
   create_table "responses", force: :cascade do |t|
     t.boolean "completed", default: false, null: false
@@ -71,10 +111,17 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_26_221127) do
     t.string "name", null: false
     t.string "password_digest"
     t.string "role", default: "researcher", null: false
+    t.string "specialization"
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "appointments", "users", column: "doctor_id"
+  add_foreign_key "appointments", "users", column: "patient_id"
+  add_foreign_key "doctor_availabilities", "users", column: "doctor_id"
+  add_foreign_key "medical_records", "appointments"
+  add_foreign_key "medical_records", "users", column: "doctor_id"
+  add_foreign_key "medical_records", "users", column: "patient_id"
   add_foreign_key "responses", "surveys"
   add_foreign_key "scale_items", "scales"
   add_foreign_key "scales", "users"

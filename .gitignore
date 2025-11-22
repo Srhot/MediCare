@@ -116,3 +116,21 @@ nul
 # Additional excludes
 postman_collection.json
 GITHUB_PUSH_GUIDE.md
+GITHUB_COMMANDS.md
+QUICK_PUSH.md
+PROJECT_COMPLETION.md
+process_video.py
+generate_voiceover.py
+create_voiceover.py
+combine_video.py
+voiceover_turkish.mp3
+voiceover.mp3
+subtitles.srt
+hospital_demo_*.mp4
+fix_migrations.rb
+drop_tables.rb
+check_migrations.rb
+seed_appointments.rb
+linkedin_post_draft.md
+# LinkedIn Post Draft
+linkedin_post_draft.md

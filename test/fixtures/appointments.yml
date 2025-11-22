@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  doctor: one
+  patient: one
+  start_time: 2025-11-21 15:11:21
+  end_time: 2025-11-21 15:11:21
+  status: MyString
+  reason: MyText
+
+two:
+  doctor: two
+  patient: two
+  start_time: 2025-11-21 15:11:21
+  end_time: 2025-11-21 15:11:21
+  status: MyString
+  reason: MyText

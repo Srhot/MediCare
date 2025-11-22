@@ -1,0 +1,90 @@
+import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
+
+// Homepage
+When('I visit the homepage', () => {
+  cy.clearLocalStorage();
+  cy.visit('/');
+  cy.wait(1000);
+});
+
+// Login page verification
+Then('I should see the login page with email and password fields', () => {
+  cy.contains('MediCare', { timeout: 10000 }).should('be.visible');
+  cy.get('input[type="email"]').should('be.visible');
+  cy.get('input[type="password"]').should('be.visible');
+});
+
+// Quick login buttons
+When('I click the Patient quick login button', () => {
+  cy.contains('button', 'Patient').click();
+  cy.wait(2000);
+});
+
+When('I click the Doctor quick login button', () => {
+  cy.contains('button', 'Doctor').click();
+  cy.wait(2000);
+});
+
+When('I click the Admin quick login button', () => {
+  cy.contains('button', 'Admin').click();
+  cy.wait(2000);
+});
+
+// Dashboard verification
+Then('I should be on the dashboard', () => {
+  cy.url().should('include', '/');
+  cy.wait(1000);
+});
+
+Then('I should see welcome message', () => {
+  cy.contains('Welcome', { timeout: 10000 }).should('be.visible');
+});
+
+Then('I should see doctor name in the interface', () => {
+  cy.contains('Dr.', { timeout: 10000 }).should('be.visible');
+});
+
+// Appointment booking
+Given('I am logged in as a patient', () => {
+  cy.clearLocalStorage();
+  cy.visit('/');
+  cy.contains('button', 'Patient').click();
+  cy.wait(2000);
+});
+
+When('I navigate to appointments page', () => {
+  cy.visit('/appointments');
+  cy.wait(2000);
+});
+
+When('I select a doctor', () => {
+  cy.get('select').first().should('be.visible');
+  cy.get('select').first().select(1);
+  cy.wait(1000);
+});
+
+When('I select a future date', () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const dateString = tomorrow.toISOString().split('T')[0];
+  cy.get('input[type="date"]').type(dateString);
+  cy.wait(2000);
+});
+
+When('I select an available time', () => {
+  cy.contains('button', /^\d{2}:\d{2}$/).not(':disabled').first().click();
+  cy.wait(500);
+});
+
+When('I enter appointment reason', () => {
+  cy.get('textarea').type('Regular checkup');
+});
+
+When('I submit the appointment', () => {
+  cy.contains('button', /Confirm/).click();
+  cy.wait(3000);
+});
+
+Then('I should see success confirmation', () => {
+  cy.contains('success', { timeout: 10000, matchCase: false }).should('be.visible');
+});
